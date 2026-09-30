@@ -41,6 +41,7 @@ class ComentarioControllerTest {
     @Autowired TransacaoRepository transacaoRepository;
     @Autowired ComentarioRepository comentarioRepository;
     private Long transacaoId;
+    private Long correntistaId;
 
     @BeforeEach
     void preparar() {
@@ -49,6 +50,7 @@ class ComentarioControllerTest {
         c.setLogin("coment-" + System.nanoTime());
         c.setSenha("123");
         c = correntistaRepository.save(c);
+        correntistaId = c.getId();
 
         Categoria categoria = categoriaRepository.findByAtivaTrueOrderByNaturezaAscOrdemAsc().get(0);
         Conta conta = new Conta();
@@ -71,6 +73,8 @@ class ComentarioControllerTest {
     @Test
     void criaEditaEExcluiComentarioComPrg() throws Exception {
         mockMvc.perform(post("/comentarios/save")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false)
                 .param("transacaoId", transacaoId.toString())
                 .param("texto", "Detalhe da transação"))
             .andExpect(status().is3xxRedirection())
@@ -79,6 +83,8 @@ class ComentarioControllerTest {
         var comentario = comentarioRepository.findByTransacaoId(transacaoId).orElseThrow();
 
         mockMvc.perform(post("/comentarios/update")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false)
                 .param("id", comentario.getId().toString())
                 .param("texto", "Detalhe alterado"))
             .andExpect(status().is3xxRedirection())
@@ -87,7 +93,9 @@ class ComentarioControllerTest {
         assertThat(comentarioRepository.findById(comentario.getId()).orElseThrow().getTexto())
             .isEqualTo("Detalhe alterado");
 
-        mockMvc.perform(post("/comentarios/delete/{id}", comentario.getId()))
+        mockMvc.perform(post("/comentarios/delete/{id}", comentario.getId())
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false))
             .andExpect(status().is3xxRedirection())
             .andExpect(redirectedUrl("/contas"));
 

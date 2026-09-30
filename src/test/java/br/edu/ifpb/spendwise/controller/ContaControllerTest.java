@@ -48,7 +48,9 @@ class ContaControllerTest {
 
     @Test
     void listaTodasAsContasSemPaginacao() throws Exception {
-        mockMvc.perform(get("/contas"))
+        mockMvc.perform(get("/contas")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false))
             .andExpect(status().isOk())
             .andExpect(view().name("contas/list"))
             .andExpect(model().attributeExists("contas"));
@@ -57,6 +59,8 @@ class ContaControllerTest {
     @Test
     void criaContaAssociadaAoCorrentistaComPrg() throws Exception {
         mockMvc.perform(post("/contas/save")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false)
                 .param("numero", "3212-1")
                 .param("descricao", "Minha conta")
                 .param("tipo", "CORRENTE")

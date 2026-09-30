@@ -40,6 +40,7 @@ class TransacaoControllerTest {
     @Autowired TransacaoRepository transacaoRepository;
     private Long contaId;
     private Long categoriaId;
+    private Long correntistaId;
 
     @BeforeEach
     void preparar() {
@@ -48,6 +49,7 @@ class TransacaoControllerTest {
         c.setLogin("trans-" + System.nanoTime());
         c.setSenha("123");
         c = correntistaRepository.save(c);
+        correntistaId = c.getId();
 
         Conta conta = new Conta();
         conta.setNumero("1000-1");
@@ -63,6 +65,8 @@ class TransacaoControllerTest {
     @Test
     void criaTransacaoComPrgParaContas() throws Exception {
         mockMvc.perform(post("/transacoes/save")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false)
                 .param("contaId", contaId.toString())
                 .param("categoriaId", categoriaId.toString())
                 .param("data", LocalDate.of(2026, 9, 29).toString())
@@ -89,6 +93,8 @@ class TransacaoControllerTest {
         transacao = transacaoRepository.save(transacao);
 
         mockMvc.perform(post("/transacoes/update")
+                .sessionAttr("usuarioId", correntistaId)
+                .sessionAttr("usuarioAdmin", false)
                 .param("id", transacao.getId().toString())
                 .param("contaId", contaId.toString())
                 .param("categoriaId", categoriaId.toString())

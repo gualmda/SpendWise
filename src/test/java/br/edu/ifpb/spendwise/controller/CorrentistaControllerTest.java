@@ -28,7 +28,9 @@ class CorrentistaControllerTest {
 
     @Test
     void listaCorrentistasSemPaginacao() throws Exception {
-        mockMvc.perform(get("/correntistas"))
+        mockMvc.perform(get("/correntistas")
+                .sessionAttr("usuarioId", 999L)
+                .sessionAttr("usuarioAdmin", true))
             .andExpect(status().isOk())
             .andExpect(view().name("correntistas/list"))
             .andExpect(model().attributeExists("correntistas"));
@@ -37,6 +39,8 @@ class CorrentistaControllerTest {
     @Test
     void cadastroUsaPrg() throws Exception {
         mockMvc.perform(post("/correntistas/save")
+                .sessionAttr("usuarioId", 999L)
+                .sessionAttr("usuarioAdmin", true)
                 .param("nome", "Maria")
                 .param("login", "maria-stage1")
                 .param("senha", "123456"))
