@@ -20,10 +20,8 @@ public class LoginController {
     }
 
     @GetMapping("/")
-    public String inicio(HttpSession session) {
-        return Boolean.TRUE.equals(session.getAttribute("usuarioAdmin"))
-            ? "redirect:/correntistas"
-            : "redirect:/contas";
+    public String inicio() {
+        return "home";
     }
 
     @GetMapping("/login")

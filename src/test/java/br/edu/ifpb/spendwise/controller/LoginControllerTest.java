@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.mock.web.MockHttpSession;
 
 import br.edu.ifpb.spendwise.model.Correntista;
 import br.edu.ifpb.spendwise.repository.CorrentistaRepository;
@@ -39,6 +40,20 @@ class LoginControllerTest {
         mockMvc.perform(get("/"))
             .andExpect(status().is3xxRedirection())
             .andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    void raizAutenticadaRenderizaHome() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute("usuarioId", 1L);
+        session.setAttribute("usuarioNome", "Gustavo");
+        session.setAttribute("usuarioAdmin", false);
+
+        mockMvc.perform(get("/").session(session))
+            .andExpect(status().isOk())
+            .andExpect(view().name("home"))
+            .andExpect(model().attribute("usuarioNome", "Gustavo"))
+            .andExpect(model().attribute("usuarioAdmin", false));
     }
 
     @Test
