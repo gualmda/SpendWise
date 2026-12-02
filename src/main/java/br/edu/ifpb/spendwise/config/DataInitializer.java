@@ -1,5 +1,6 @@
 package br.edu.ifpb.spendwise.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,13 +18,16 @@ public class DataInitializer implements CommandLineRunner {
     private final CategoriaRepository categoriaRepository;
     private final CorrentistaRepository correntistaRepository;
     private final PasswordEncoder passwordEncoder;
+    private final String senhaRecuperacaoAdmin;
 
     public DataInitializer(CategoriaRepository categoriaRepository,
                            CorrentistaRepository correntistaRepository,
-                           PasswordEncoder passwordEncoder) {
+                           PasswordEncoder passwordEncoder,
+                           @Value("${spendwise.admin.reset-password:}") String senhaRecuperacaoAdmin) {
         this.categoriaRepository = categoriaRepository;
         this.correntistaRepository = correntistaRepository;
         this.passwordEncoder = passwordEncoder;
+        this.senhaRecuperacaoAdmin = senhaRecuperacaoAdmin;
     }
 
     @Override
@@ -32,6 +36,7 @@ public class DataInitializer implements CommandLineRunner {
         criarCategoriasIniciais();
         criarAdministradorInicial();
         migrarSenhasLegadas();
+        redefinirSenhaAdminSeSolicitado();
     }
 
     private void criarCategoriasIniciais() {
@@ -85,6 +90,26 @@ public class DataInitializer implements CommandLineRunner {
                 correntistaRepository.save(usuario);
             }
         }
+    }
+
+    /**
+     * Recuperação local de desenvolvimento: somente quando uma propriedade
+     * explícita é fornecida. Não modifica a senha em inicializações normais.
+     */
+    private void redefinirSenhaAdminSeSolicitado() {
+        if (senhaRecuperacaoAdmin == null || senhaRecuperacaoAdmin.isBlank()) {
+            return;
+        }
+        if (senhaRecuperacaoAdmin.length() < 6) {
+            throw new IllegalArgumentException("A senha de recuperação precisa ter pelo menos 6 caracteres");
+        }
+
+        Correntista admin = correntistaRepository.findByLogin("admin")
+            .orElseThrow(() -> new IllegalStateException("Administrador não encontrado"));
+        admin.setSenha(passwordEncoder.encode(senhaRecuperacaoAdmin));
+        admin.setAdmin(true);
+        admin.setBloqueado(false);
+        correntistaRepository.save(admin);
     }
 
     private void adicionar(String nome, Natureza natureza, int ordem) {

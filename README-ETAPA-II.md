@@ -60,3 +60,7 @@ Pontuação correspondente às funcionalidades presentes: **100 dos 115 pontos p
 ## Aviso de verificação
 
 Os testes Java foram escritos/atualizados, mas não puderam ser executados no ambiente de geração porque `mvn` não está instalado. Portanto, verifique `mvn clean test` e o funcionamento no navegador antes de apresentar ou publicar.
+
+## Login com banco já existente
+
+Caso `admin` / `admin123` não funcione porque o banco já tinha um administrador cadastrado, **não apague `data/`**. Siga o procedimento de recuperação local em [`COMO-RECUPERAR-LOGIN.md`](COMO-RECUPERAR-LOGIN.md).

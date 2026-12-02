@@ -47,6 +47,7 @@
                 </div>
 
                 <form th:action="@{/login}" method="post" class="mt-6 space-y-5">
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
                     <div>
                         <label for="login" class="mb-1.5 block text-sm font-semibold text-slate-800">Login</label>
                         <input id="login"

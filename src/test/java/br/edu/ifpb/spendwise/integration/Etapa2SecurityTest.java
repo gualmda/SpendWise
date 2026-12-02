@@ -5,6 +5,8 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import org.junit.jupiter.api.Test;
@@ -27,6 +29,8 @@ class Etapa2SecurityTest {
         Correntista admin=correntistas.findByLogin("admin").orElseThrow();
         assertThat(encoder.matches("admin123",admin.getSenha())).isTrue();
         mvc.perform(get("/login")).andExpect(status().isOk());
+        mvc.perform(get("/login"))
+            .andExpect(content().string(containsString("name=\"_csrf\"")));
         mvc.perform(post("/login").with(csrf()).param("login","admin").param("senha","admin123"))
             .andExpect(status().is3xxRedirection()).andExpect(redirectedUrl("/"));
     }
