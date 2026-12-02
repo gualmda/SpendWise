@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "comentarios")
@@ -18,6 +21,8 @@ public class Comentario {
     private Long id;
 
     @Column(nullable = false, length = 1000)
+    @NotBlank(message = "Escreva o comentário")
+    @Size(max = 1000, message = "Máximo de 1000 caracteres")
     private String texto;
 
     @OneToOne(optional = false)

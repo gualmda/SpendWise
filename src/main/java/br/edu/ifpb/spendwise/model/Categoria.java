@@ -12,6 +12,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
 
 @Entity
 @Table(name = "categorias")
@@ -22,6 +26,8 @@ public class Categoria {
     private Long id;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe o nome da categoria")
+    @Size(max = 120, message = "O nome pode ter no máximo 120 caracteres")
     private String nome;
 
     @Column(nullable = false)
@@ -29,9 +35,12 @@ public class Categoria {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @NotNull(message = "Selecione a natureza")
     private Natureza natureza;
 
     @Column(nullable = false)
+    @NotNull(message = "Informe a ordem")
+    @Min(value = 1, message = "A ordem deve ser maior que zero")
     private Integer ordem;
 
     @OneToMany(mappedBy = "categoria")

@@ -11,6 +11,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "correntistas")
@@ -21,15 +23,23 @@ public class Correntista {
     private Long id;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe o nome")
+    @Size(max = 120, message = "O nome pode ter no máximo 120 caracteres")
     private String nome;
 
     @Column(nullable = false, unique = true)
+    @NotBlank(message = "Informe o login")
+    @Size(max = 80, message = "O login pode ter no máximo 80 caracteres")
     private String login;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe uma senha")
+    @Size(min = 6, message = "A senha precisa ter pelo menos 6 caracteres")
     private String senha;
 
     private Boolean admin = false;
+
+    private Boolean bloqueado = false;
 
     @OneToMany(mappedBy = "correntista", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Conta> contas = new ArrayList<>();
@@ -49,6 +59,8 @@ public class Correntista {
     public void setSenha(String senha) { this.senha = senha; }
     public boolean isAdmin() { return Boolean.TRUE.equals(admin); }
     public void setAdmin(boolean admin) { this.admin = admin; }
+    public boolean isBloqueado() { return Boolean.TRUE.equals(bloqueado); }
+    public void setBloqueado(boolean bloqueado) { this.bloqueado = bloqueado; }
     public List<Conta> getContas() { return contas; }
     public void setContas(List<Conta> contas) { this.contas = contas; }
 }

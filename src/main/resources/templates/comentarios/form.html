@@ -32,11 +32,16 @@
           th:object="${comentario}"
           method="post"
           class="mt-4 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div th:if="${#fields.hasGlobalErrors()}" role="alert" class="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}">Revise os dados do formulário</p>
+        </div>
+
         <input th:if="${edicao}" type="hidden" th:field="*{id}">
         <input type="hidden" name="transacaoId" th:value="${transacaoId}">
 
         <div>
             <label for="texto" class="mb-1.5 block text-sm font-semibold text-slate-800">Comentário</label>
+                <p th:if="${#fields.hasErrors('texto')}" th:errors="*{texto}" class="mt-1 text-xs font-semibold text-red-700" role="alert"></p>
             <textarea id="texto"
                       th:field="*{texto}"
                       rows="7"

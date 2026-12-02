@@ -2,6 +2,7 @@ package br.edu.ifpb.spendwise.config;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifpb.spendwise.model.Categoria;
@@ -15,11 +16,14 @@ public class DataInitializer implements CommandLineRunner {
 
     private final CategoriaRepository categoriaRepository;
     private final CorrentistaRepository correntistaRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public DataInitializer(CategoriaRepository categoriaRepository,
-                           CorrentistaRepository correntistaRepository) {
+                           CorrentistaRepository correntistaRepository,
+                           PasswordEncoder passwordEncoder) {
         this.categoriaRepository = categoriaRepository;
         this.correntistaRepository = correntistaRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -27,6 +31,7 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         criarCategoriasIniciais();
         criarAdministradorInicial();
+        migrarSenhasLegadas();
     }
 
     private void criarCategoriasIniciais() {
@@ -61,12 +66,25 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void criarAdministradorInicial() {
-        Correntista admin = correntistaRepository.findByLogin("admin").orElseGet(Correntista::new);
+        if (correntistaRepository.findByLogin("admin").isPresent()) return;
+        Correntista admin = new Correntista();
         admin.setNome("Administrador");
         admin.setLogin("admin");
-        admin.setSenha("admin123");
+        admin.setSenha(passwordEncoder.encode("admin123"));
         admin.setAdmin(true);
+        admin.setBloqueado(false);
         correntistaRepository.save(admin);
+    }
+
+    // Converte senhas em texto puro da versão da Etapa I, sem descartá-las.
+    private void migrarSenhasLegadas() {
+        for (Correntista usuario : correntistaRepository.findAll()) {
+            String senha = usuario.getSenha();
+            if (senha != null && !senha.matches("^\\$2[aby]\\$\\d{2}\\$.*")) {
+                usuario.setSenha(passwordEncoder.encode(senha));
+                correntistaRepository.save(usuario);
+            }
+        }
     }
 
     private void adicionar(String nome, Natureza natureza, int ordem) {

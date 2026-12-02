@@ -34,6 +34,7 @@
                 <tr>
                     <th scope="col" class="px-5 py-3.5">Nome</th>
                     <th scope="col" class="px-5 py-3.5">Login</th>
+                    <th scope="col" class="px-5 py-3.5">Status</th><th scope="col" class="px-5 py-3.5">Ações</th>
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -42,6 +43,12 @@
                         <span class="font-semibold text-slate-900" th:text="${c.nome}">Nome</span>
                     </td>
                     <td class="px-5 py-4 font-mono text-sm text-slate-600" th:text="${c.login}">login</td>
+                    <td class="px-5 py-4 text-sm" th:text="${c.bloqueado ? 'Bloqueado' : 'Ativo'}">Ativo</td>
+                    <td class="px-5 py-4"><div th:if="${!c.admin}" class="flex flex-wrap gap-2">
+                      <a th:href="@{/correntistas/edit/{id}(id=${c.id})}" class="text-sm font-semibold text-emerald-700 hover:underline">Editar</a>
+                      <form th:if="${!c.bloqueado}" th:action="@{/correntistas/bloquear/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Bloquear este correntista?');"><button class="text-sm font-semibold text-amber-700">Bloquear</button></form>
+                      <form th:action="@{/correntistas/delete/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Excluir este correntista, suas contas e transações?');"><button class="text-sm font-semibold text-red-700">Excluir</button></form>
+                    </div></td>
                 </tr>
                 </tbody>
             </table>
@@ -55,6 +62,10 @@
                     <p class="text-xs font-medium text-slate-500">Login</p>
                     <p class="mt-0.5 break-all font-mono text-sm text-slate-700" th:text="${c.login}">login</p>
                 </div>
+                <p class="mt-2 text-sm" th:text="${c.bloqueado ? 'Bloqueado' : 'Ativo'}">Ativo</p>
+                <a th:if="${!c.admin}" th:href="@{/correntistas/edit/{id}(id=${c.id})}" class="mt-2 inline-block text-sm font-semibold text-emerald-700">Editar</a>
+                <form th:if="${!c.admin and !c.bloqueado}" th:action="@{/correntistas/bloquear/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Bloquear este correntista?');"><button class="mt-2 text-sm font-semibold text-amber-700">Bloquear</button></form>
+                <form th:if="${!c.admin}" th:action="@{/correntistas/delete/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Excluir este correntista e todas as contas?');"><button class="mt-2 text-sm font-semibold text-red-700">Excluir</button></form>
             </article>
         </div>
     </section>
@@ -69,6 +80,11 @@
             Cadastrar primeiro correntista
         </a>
     </section>
+    <nav th:if="${pagina != null and pagina.totalPages > 1}" aria-label="Paginação de correntistas" class="my-6 flex items-center justify-between gap-3 text-sm">
+      <a th:if="${pagina.hasPrevious()}" th:href="@{/correntistas(page=${pagina.number - 1})}" class="rounded-xl border bg-white px-4 py-2">Anterior</a>
+      <span th:text="${'Página ' + (pagina.number + 1) + ' de ' + pagina.totalPages}">Página 1</span>
+      <a th:if="${pagina.hasNext()}" th:href="@{/correntistas(page=${pagina.number + 1})}" class="rounded-xl border bg-white px-4 py-2">Próxima</a>
+    </nav>
 </main>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>

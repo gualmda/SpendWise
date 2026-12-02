@@ -15,6 +15,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "contas")
@@ -25,13 +28,18 @@ public class Conta {
     private Long id;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe o número")
+    @Size(max = 60, message = "Número muito longo")
     private String numero;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe a descrição")
+    @Size(max = 200, message = "Descrição muito longa")
     private String descricao;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @NotNull(message = "Selecione o tipo")
     private TipoConta tipo;
 
     private Integer diaFechamento;

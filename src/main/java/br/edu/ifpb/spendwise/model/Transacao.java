@@ -15,6 +15,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.DecimalMin;
 
 @Entity
 @Table(name = "transacoes")
@@ -25,16 +29,22 @@ public class Transacao {
     private Long id;
 
     @Column(nullable = false)
+    @NotNull(message = "Informe a data")
     private LocalDate data;
 
     @Column(nullable = false)
+    @NotBlank(message = "Informe a descrição")
+    @Size(max = 250, message = "Descrição muito longa")
     private String descricao;
 
     @Column(nullable = false, precision = 15, scale = 2)
+    @NotNull(message = "Informe o valor")
+    @DecimalMin(value = "0.01", message = "O valor deve ser maior que zero")
     private BigDecimal valor;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @NotNull(message = "Selecione o movimento")
     private Movimento movimento;
 
     @ManyToOne(optional = false)

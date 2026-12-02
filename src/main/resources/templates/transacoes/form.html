@@ -24,6 +24,10 @@
           th:object="${transacao}"
           method="post"
           class="mt-7 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div th:if="${#fields.hasGlobalErrors()}" role="alert" class="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}">Revise os dados do formulário</p>
+        </div>
+
         <input th:if="${edicao}" type="hidden" th:field="*{id}">
 
         <div>
@@ -43,6 +47,7 @@
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
                 <label for="data" class="mb-1.5 block text-sm font-semibold text-slate-800">Data</label>
+                <p th:if="${#fields.hasErrors('data')}" th:errors="*{data}" class="mt-1 text-xs font-semibold text-red-700" role="alert"></p>
                 <input id="data"
                        th:field="*{data}"
                        type="date"
@@ -52,6 +57,7 @@
 
             <div>
                 <label for="valor" class="mb-1.5 block text-sm font-semibold text-slate-800">Valor</label>
+                <p th:if="${#fields.hasErrors('valor')}" th:errors="*{valor}" class="mt-1 text-xs font-semibold text-red-700" role="alert"></p>
                 <div class="relative">
                     <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500">R$</span>
                     <input id="valor"
@@ -69,6 +75,7 @@
 
         <div>
             <label for="descricao" class="mb-1.5 block text-sm font-semibold text-slate-800">Descrição</label>
+                <p th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}" class="mt-1 text-xs font-semibold text-red-700" role="alert"></p>
             <input id="descricao"
                    th:field="*{descricao}"
                    type="text"
@@ -80,6 +87,7 @@
         <div class="grid gap-5 sm:grid-cols-2">
             <div>
                 <label for="movimento" class="mb-1.5 block text-sm font-semibold text-slate-800">Movimento</label>
+                <p th:if="${#fields.hasErrors('movimento')}" th:errors="*{movimento}" class="mt-1 text-xs font-semibold text-red-700" role="alert"></p>
                 <select id="movimento"
                         th:field="*{movimento}"
                         required

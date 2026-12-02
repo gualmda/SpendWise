@@ -79,6 +79,13 @@
                           th:text="${c.transacoes.size() + (c.transacoes.size() == 1 ? ' registro' : ' registros')}">1 registro</span>
                 </div>
 
+                <div class="mb-4 flex flex-wrap gap-3">
+                    <a th:href="@{/extrato/{id}(id=${c.id})}" class="text-sm font-semibold text-emerald-700 hover:underline">Consultar extrato</a>
+                    <a th:if="${usuarioAdmin == true}" th:href="@{/contas/edit/{id}(id=${c.id})}" class="text-sm font-semibold text-slate-700 hover:underline">Editar conta</a>
+                    <form th:if="${usuarioAdmin == true}" th:action="@{/contas/delete/{id}(id=${c.id})}" method="post" onsubmit="return confirm('Excluir esta conta e todas as transações?');">
+                        <button class="text-sm font-semibold text-red-700">Excluir conta</button>
+                    </form>
+                </div>
                 <div th:if="${#lists.isEmpty(c.transacoes)}"
                      class="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-5 py-8 text-center">
                     <p class="text-sm font-semibold text-slate-700">Ainda não há transações nesta conta.</p>
@@ -149,6 +156,11 @@
             </div>
         </section>
     </div>
+<nav th:if="${pagina != null and pagina.totalPages > 1}" aria-label="Paginação de contas" class="my-6 flex items-center justify-between gap-3 text-sm">
+    <a th:if="${pagina.hasPrevious()}" th:href="@{/contas(page=${pagina.number - 1})}" class="rounded-xl border bg-white px-4 py-2">Anterior</a>
+    <span th:text="${'Página ' + (pagina.number + 1) + ' de ' + pagina.totalPages}">Página 1</span>
+    <a th:if="${pagina.hasNext()}" th:href="@{/contas(page=${pagina.number + 1})}" class="rounded-xl border bg-white px-4 py-2">Próxima</a>
+</nav>
 </main>
 
 <footer th:replace="~{fragments/footer :: footer}"></footer>
