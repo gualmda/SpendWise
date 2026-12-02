@@ -29,7 +29,7 @@ class ModelMappingTest {
         Correntista correntista = new Correntista();
         correntista.setNome("Ana");
         correntista.setLogin("ana");
-        correntista.setSenha("hash");
+        correntista.setSenha("senha123");
         correntistaRepository.save(correntista);
 
         Categoria categoria = new Categoria();
@@ -78,13 +78,13 @@ class ModelMappingTest {
         Correntista primeiro = new Correntista();
         primeiro.setNome("Ana");
         primeiro.setLogin("mesmo-login");
-        primeiro.setSenha("hash");
+        primeiro.setSenha("senha123");
         correntistaRepository.saveAndFlush(primeiro);
 
         Correntista segundo = new Correntista();
         segundo.setNome("Bia");
         segundo.setLogin("mesmo-login");
-        segundo.setSenha("hash");
+        segundo.setSenha("senha123");
 
         org.junit.jupiter.api.Assertions.assertThrows(
             RuntimeException.class,
