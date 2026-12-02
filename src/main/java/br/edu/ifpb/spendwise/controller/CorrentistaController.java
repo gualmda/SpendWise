@@ -49,6 +49,10 @@ public class CorrentistaController {
     @PostMapping("/update")
     public ModelAndView atualizar(@Valid @ModelAttribute("correntista") Correntista dados,
                                   BindingResult result, RedirectAttributes flash) {
+        if (dados.getId() == null) {
+            result.reject("id.obrigatorio", "Não foi possível identificar o correntista para edição.");
+            return comErros(formulario(dados, true), result);
+        }
         if (result.hasErrors()) return comErros(formulario(dados, true),result);
         try { service.atualizar(dados); }
         catch (IllegalArgumentException e) { result.reject("atualizacao", e.getMessage()); return comErros(formulario(dados, true),result); }

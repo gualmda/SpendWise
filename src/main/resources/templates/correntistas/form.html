@@ -23,6 +23,7 @@
           th:object="${correntista}"
           method="post"
           class="mt-7 space-y-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <input th:if="${edicao}" type="hidden" th:field="*{id}">
         <div th:if="${#fields.hasGlobalErrors()}" role="alert" class="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
             <p th:each="err : ${#fields.globalErrors()}" th:text="${err}">Revise os dados do formulário</p>
         </div>
