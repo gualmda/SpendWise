@@ -16,7 +16,6 @@ public class GlobalModelAttributes {
 
     @ModelAttribute
     public void adicionarContexto(Authentication auth, Model model, HttpServletRequest request) {
-        // Evita que um usuário recém-bloqueado cause erro recursivo na página 403.
         if (request.getRequestURI().endsWith("/acesso-negado") || request.getRequestURI().endsWith("/login")) return;
         if (auth == null || !(auth.getPrincipal() instanceof UserDetails)) return;
         Correntista usuario = usuarioAtual.buscar(auth);

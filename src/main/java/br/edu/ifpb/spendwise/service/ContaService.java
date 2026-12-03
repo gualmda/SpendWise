@@ -25,7 +25,6 @@ public class ContaService {
         Page<Conta> pagina = admin
             ? contas.findAllByOrderByDescricaoAsc(pageable)
             : contas.findByCorrentistaIdOrderByDescricaoAsc(usuarioId, pageable);
-        // A lista de contas mantém os cartões de transação da Etapa I.
         pagina.forEach(conta -> conta.getTransacoes().forEach(t -> {t.getCategoria().getNome(); t.getComentario();}));
         return pagina;
     }

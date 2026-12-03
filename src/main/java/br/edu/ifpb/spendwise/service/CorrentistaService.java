@@ -55,6 +55,6 @@ public class CorrentistaService {
     public void excluir(Long id) {
         Correntista usuario = buscar(id);
         if (usuario.isAdmin()) throw new AccessDeniedException("O administrador não pode ser excluído");
-        repo.delete(usuario); // JPA CascadeType.ALL exclui contas e suas transações
+        repo.delete(usuario);
     }
 }

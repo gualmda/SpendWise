@@ -81,7 +81,6 @@ public class DataInitializer implements CommandLineRunner {
         correntistaRepository.save(admin);
     }
 
-    // Converte senhas em texto puro da versão da Etapa I, sem descartá-las.
     private void migrarSenhasLegadas() {
         for (Correntista usuario : correntistaRepository.findAll()) {
             String senha = usuario.getSenha();
@@ -92,10 +91,6 @@ public class DataInitializer implements CommandLineRunner {
         }
     }
 
-    /**
-     * Recuperação local de desenvolvimento: somente quando uma propriedade
-     * explícita é fornecida. Não modifica a senha em inicializações normais.
-     */
     private void redefinirSenhaAdminSeSolicitado() {
         if (senhaRecuperacaoAdmin == null || senhaRecuperacaoAdmin.isBlank()) {
             return;
